@@ -1,0 +1,156 @@
+{
+  "project_title": "Human–Elephant Conflict Monitoring and Incident Mapping - Assam (2010–2024)",
+  "source_document": "Project.ipynb Google Colab Analysis & Project Dataset.xlsx reference",
+  "data_status": "Aggregates derived exactly from published Colab notebook analysis (820 records). Full Excel file Project Dataset.xlsx not yet provided; sample points displayed for map exploration.",
+  "dataset_summary": {
+    "total_records": 820,
+    "unique_districts": 27,
+    "unique_villages": 499,
+    "unique_coordinates": 509,
+    "year_range": {
+      "start": 2010,
+      "end": 2024,
+      "span_years": 15
+    },
+    "geographic_bounds": {
+      "latitude_min": 24.466277,
+      "latitude_mean": 26.645961,
+      "latitude_max": 27.859591,
+      "longitude_min": 89.876090,
+      "longitude_mean": 92.569393,
+      "longitude_max": 95.897221
+    }
+  },
+  "impact_totals": {
+    "animal_death": 95,
+    "animal_injury": 29,
+    "human_death": 162,
+    "human_injury": 511,
+    "crop_damage": 807,
+    "property_damage": 780,
+    "total_impact_occurrences": 2384,
+    "mean_impact_per_incident": 2.907317
+  },
+  "yearly_incidents": [
+    { "year": 2010, "count": 7 },
+    { "year": 2011, "count": 4 },
+    { "year": 2012, "count": 4 },
+    { "year": 2013, "count": 4 },
+    { "year": 2014, "count": 3 },
+    { "year": 2015, "count": 6 },
+    { "year": 2016, "count": 17 },
+    { "year": 2017, "count": 77 },
+    { "year": 2018, "count": 111 },
+    { "year": 2019, "count": 104 },
+    { "year": 2020, "count": 90 },
+    { "year": 2021, "count": 109 },
+    { "year": 2022, "count": 108 },
+    { "year": 2023, "count": 112 },
+    { "year": 2024, "count": 64 }
+  ],
+  "monthly_incidents": [
+    { "month": "Jan", "count": 40, "mean_impact": 2.925000 },
+    { "month": "Feb", "count": 41, "mean_impact": 3.146341 },
+    { "month": "Mar", "count": 21, "mean_impact": 2.714286 },
+    { "month": "Apr", "count": 23, "mean_impact": 3.217391 },
+    { "month": "May", "count": 54, "mean_impact": 2.981481 },
+    { "month": "Jun", "count": 29, "mean_impact": 3.448276 },
+    { "month": "Jul", "count": 46, "mean_impact": 2.913043 },
+    { "month": "Aug", "count": 63, "mean_impact": 2.984127 },
+    { "month": "Sep", "count": 126, "mean_impact": 2.865079 },
+    { "month": "Oct", "count": 140, "mean_impact": 2.700000 },
+    { "month": "Nov", "count": 82, "mean_impact": 2.914634 },
+    { "month": "Dec", "count": 155, "mean_impact": 2.877419 }
+  ],
+  "seasonal_incidents": [
+    { "season": "Monsoon", "months": "Jun, Jul, Aug, Sep", "count": 264, "percentage": 32.2 },
+    { "season": "Winter", "months": "Dec, Jan, Feb", "count": 236, "percentage": 28.8 },
+    { "season": "Post-Monsoon", "months": "Oct, Nov", "count": 222, "percentage": 27.1 },
+    { "season": "Pre-Monsoon", "months": "Mar, Apr, May", "count": 98, "percentage": 11.9 }
+  ],
+  "district_incidents": [
+    { "district": "Tinsukia", "count": 127, "percentage": 15.49 },
+    { "district": "Udalguri", "count": 116, "percentage": 14.15 },
+    { "district": "Kamrup", "count": 99, "percentage": 12.07 },
+    { "district": "Goalpara", "count": 89, "percentage": 10.85 },
+    { "district": "Baksa", "count": 56, "percentage": 6.83 },
+    { "district": "Chirang", "count": 55, "percentage": 6.71 },
+    { "district": "Kokrajhar", "count": 42, "percentage": 5.12 },
+    { "district": "Golaghat", "count": 36, "percentage": 4.39 },
+    { "district": "Sivasagar", "count": 29, "percentage": 3.54 },
+    { "district": "Nagaon", "count": 27, "percentage": 3.29 },
+    { "district": "Dibrugarh", "count": 26, "percentage": 3.17 },
+    { "district": "Biswanath", "count": 25, "percentage": 3.05 },
+    { "district": "Karbi Anglong", "count": 22, "percentage": 2.68 },
+    { "district": "Hojai", "count": 12, "percentage": 1.46 },
+    { "district": "Jorhat", "count": 12, "percentage": 1.46 },
+    { "district": "Sonitpur", "count": 12, "percentage": 1.46 },
+    { "district": "Majuli", "count": 8, "percentage": 0.98 },
+    { "district": "Tamulpur", "count": 6, "percentage": 0.73 },
+    { "district": "Karimganj", "count": 5, "percentage": 0.61 },
+    { "district": "S_S_Mankachar", "count": 4, "percentage": 0.49 },
+    { "district": "Morigaon", "count": 4, "percentage": 0.49 },
+    { "district": "Lakhimpur", "count": 2, "percentage": 0.24 },
+    { "district": "Kamrup_Rural", "count": 2, "percentage": 0.24 },
+    { "district": "Charaideo", "count": 1, "percentage": 0.12 },
+    { "district": "Darrang", "count": 1, "percentage": 0.12 },
+    { "district": "Bongaigaon", "count": 1, "percentage": 0.12 },
+    { "district": "Nalbari", "count": 1, "percentage": 0.12 }
+  ],
+  "top_data_sources": [
+    { "source": "Primary Data", "count": 276 },
+    { "source": "Human-elephant Conflicts and the Preservation of Elephant Corridors in Digboi Forest Division Area", "count": 40 },
+    { "source": "The Sentinel Assam (Udalguri Forest Squad / Human-Elephant Conflict Reports)", "count": 36 },
+    { "source": "The Telegraph India (North-East Elephant Encounters)", "count": 13 },
+    { "source": "Regional News & Field Reports (EastMojo, Pratidin Time, Northeast Now, Economic Times)", "count": 455 }
+  ],
+  "colab_machine_learning_benchmarks": {
+    "task": "District-level annual conflict count prediction",
+    "dataset_size_consecutive_years": 101,
+    "train_set_size_2013_2023": 85,
+    "test_set_size_2024": 16,
+    "models": [
+      {
+        "name": "Naive Baseline (Previous Year Incidents)",
+        "mae": 3.75,
+        "rmse": 5.16,
+        "r2": -0.95,
+        "parameters": "Predicted count = previous year count in district"
+      },
+      {
+        "name": "Random Forest Regressor",
+        "mae": 4.06,
+        "rmse": 4.885,
+        "r2": -0.748,
+        "parameters": "n_estimators=200, random_state=42, one-hot district encoding"
+      },
+      {
+        "name": "Decision Tree Regressor",
+        "mae": 4.112,
+        "rmse": 5.311,
+        "r2": -1.066,
+        "parameters": "max_depth=5, random_state=42"
+      },
+      {
+        "name": "Linear Regression",
+        "mae": 4.434,
+        "rmse": 5.314,
+        "r2": -1.069,
+        "parameters": "Ordinary Least Squares on Previous_Year_Incidents + District dummies"
+      }
+    ],
+    "feature_importance_rf": [
+      { "feature": "Previous_Year_Incidents", "importance": 0.482300 },
+      { "feature": "Inc_Year", "importance": 0.196904 },
+      { "feature": "District_Goalpara", "importance": 0.102756 },
+      { "feature": "District_Tinsukia", "importance": 0.058804 },
+      { "feature": "District_Udalguri", "importance": 0.042572 },
+      { "feature": "District_Kokrajhar", "importance": 0.022136 },
+      { "feature": "District_Sivasagar", "importance": 0.020567 },
+      { "feature": "District_Golaghat", "importance": 0.017295 },
+      { "feature": "District_Kamrup", "importance": 0.015449 },
+      { "feature": "District_Biswanath", "importance": 0.008523 }
+    ],
+    "scientific_assessment": "All evaluated machine learning models yielded negative R-squared values on the 2024 test holdout, indicating that the models performed worse than a simple horizontal mean predictor. The naive baseline of carrying forward the prior year's count achieved a lower MAE (3.75) than Random Forest (4.06). Therefore, machine learning estimates from this tabular notebook setup cannot be relied upon for operational safety alerts or emergency management."
+  }
+}
