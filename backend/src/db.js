@@ -2,7 +2,11 @@ const fs = require('fs');
 const path = require('path');
 const initSqlJs = require('sql.js');
 
-const DB_FILE_PATH = path.join(__dirname, '..', 'data', 'hec_database.sqlite');
+// Vercel functions have a read-only deployment bundle; /tmp is writable but
+// ephemeral. Deployed reports themselves are stored in Supabase.
+const DB_FILE_PATH = process.env.VERCEL
+  ? path.join('/tmp', 'hec_database.sqlite')
+  : path.join(__dirname, '..', 'data', 'hec_database.sqlite');
 
 let dbInstance = null;
 let SQLModule = null;

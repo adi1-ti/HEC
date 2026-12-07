@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { getDb, queryAll, executeRun } = require('./db');
 
-async function seed() {
+async function seed({ includeDemoReports = true } = {}) {
   console.log('[Seed] Initializing SQLite database...');
   const db = await getDb();
 
@@ -46,6 +46,12 @@ async function seed() {
     }
   } else {
     console.log(`[Seed] Historical records already present (${existingHistorical[0].count} records).`);
+  }
+
+  if (!includeDemoReports) {
+    console.log('[Seed] Skipping demo community reports.');
+    console.log('[Seed] Database initialization complete!');
+    return;
   }
 
   // Check existing community reports

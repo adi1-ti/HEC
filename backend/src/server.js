@@ -44,6 +44,28 @@ app.get('/api/health', (req, res) => {
 
 // API Routes
 app.use('/api', authRoutes);
+
+// Vercel loads the Express app as a function instead of running startServer().
+// Rebuild only the historical SQLite sample in ephemeral /tmp; user reports
+// are written to Supabase when USE_SUPABASE_DB=true.
+let vercelInitialization;
+if (process.env.VERCEL) {
+  app.use('/api', async (req, res, next) => {
+    try {
+      if (!vercelInitialization) {
+        vercelInitialization = (async () => {
+          await getDb();
+          await seed({ includeDemoReports: false });
+        })();
+      }
+      await vercelInitialization;
+      next();
+    } catch (err) {
+      next(err);
+    }
+  });
+}
+
 app.use('/api', historicalRoutes);
 app.use('/api', reportsRoutes);
 app.use('/api', modelRoutes);
