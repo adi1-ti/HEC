@@ -72,10 +72,12 @@ export default function App() {
           console.warn('Historical incidents API error:', err);
           return { records: [] };
         }),
-        fetchCommunityReports().catch(err => {
-          console.warn('Community reports API error:', err);
-          return { reports: [] };
-        })
+        isAuthenticated
+          ? fetchCommunityReports().catch(err => {
+              console.warn('Community reports API error:', err);
+              return { reports: [] };
+            })
+          : Promise.resolve({ reports: [] })
       ]);
 
       if (!sumRes) {
