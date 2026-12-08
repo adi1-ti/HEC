@@ -7,7 +7,7 @@ async function getDetector() {
   if (!detectorPromise) {
     detectorPromise = (async () => {
       await tf.ready();
-      return cocoSsd.load();
+      return cocoSsd.load({ base: 'mobilenet_v2' });
     })().catch(error => {
       detectorPromise = null;
       throw error;
@@ -31,7 +31,7 @@ export default function ElephantCountEstimator({ file, onUseEstimate }) {
     image.onload = async () => {
       try {
         const detector = await getDetector();
-        const predictions = await detector.detect(image, 30, 0.25);
+        const predictions = await detector.detect(image, 30, 0.15);
         const count = predictions.filter(item => item.class.toLowerCase() === 'elephant').length;
         if (active) setState({ loading: false, count, error: '' });
       } catch (error) {
@@ -54,8 +54,14 @@ export default function ElephantCountEstimator({ file, onUseEstimate }) {
       {state.loading && <span>Estimating elephant count in your browser…</span>}
       {!state.loading && state.count !== null && (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
-          <span>Prototype estimate: <strong>{state.count} elephant{state.count === 1 ? '' : 's'} detected</strong>. Please check the photo; this can miss or miscount animals.</span>
-          <button type="button" className="btn-secondary" onClick={() => onUseEstimate(state.count)} style={{ padding: '5px 9px', fontSize: '0.74rem' }}>Use estimate</button>
+          {state.count === 0 ? (
+            <span><strong>No elephants detected by the prototype.</strong> This does not mean none are present. Enter the observed count manually and check the photo.</span>
+          ) : (
+            <>
+              <span>Prototype estimate: <strong>{state.count} elephant{state.count === 1 ? '' : 's'} detected</strong>. Please check the photo; this can miss or miscount animals.</span>
+              <button type="button" className="btn-secondary" onClick={() => onUseEstimate(state.count)} style={{ padding: '5px 9px', fontSize: '0.74rem' }}>Use estimate</button>
+            </>
+          )}
         </div>
       )}
       {!state.loading && state.error && <span>{state.error} You can still enter the count yourself.</span>}
