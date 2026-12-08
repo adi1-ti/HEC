@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
+    "@tensorflow-models/coco-ssd": "^2.2.3",
+    "@tensorflow/tfjs": "^4.22.0",
     "chart.js": "^4.6.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.77.0",

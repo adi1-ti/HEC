@@ -189,6 +189,10 @@ router.post('/reports', requireAuth, upload.single('image'), async (req, res) =>
 
     const errors = [];
 
+    if (!req.file) {
+      errors.push('A photo is required to submit a report.');
+    }
+
     if (!incident_type || !VALID_INCIDENT_TYPES.includes(incident_type)) {
       errors.push(`Incident type is required and must be one of: ${VALID_INCIDENT_TYPES.join(', ')}`);
     }

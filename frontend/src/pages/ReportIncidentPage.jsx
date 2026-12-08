@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import AssamMap from '../components/AssamMap';
+import ElephantCountEstimator from '../components/ElephantCountEstimator';
 import { submitCommunityReport } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -122,9 +123,20 @@ export default function ReportIncidentPage({ onSuccessReport, onNavigateTab }) {
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
+    if (!file) {
+      setImageFile(null);
+      setImagePreview(null);
+      return;
+    }
+    if (!file.type.startsWith('image/')) {
+      alert('Please choose an image file.');
+      e.target.value = '';
+      return;
+    }
     if (file) {
       if (file.size > 5 * 1024 * 1024) {
         alert('File size exceeds 5 MB limit.');
+        e.target.value = '';
         return;
       }
       setImageFile(file);
@@ -147,6 +159,10 @@ export default function ReportIncidentPage({ onSuccessReport, onNavigateTab }) {
 
     if (!formData.description.trim()) {
       setErrorMessage('Please describe what happened.');
+      return;
+    }
+    if (!imageFile) {
+      setErrorMessage('Please attach a photo to submit this report.');
       return;
     }
 
@@ -473,12 +489,13 @@ export default function ReportIncidentPage({ onSuccessReport, onNavigateTab }) {
           <div className="form-group">
             <label className="form-label">
               <Camera size={14} />
-              Photo (Optional, max 5 MB)
+              Photo Evidence * (required, max 5 MB)
             </label>
             <input
               type="file"
               accept="image/*"
               onChange={handleImageChange}
+              required
               style={{ fontSize: '0.82rem', color: '#334139' }}
             />
             {imagePreview && (
@@ -490,6 +507,13 @@ export default function ReportIncidentPage({ onSuccessReport, onNavigateTab }) {
                 />
               </div>
             )}
+            <ElephantCountEstimator
+              file={imageFile}
+              onUseEstimate={(count) => setFormData(prev => ({ ...prev, elephant_count: String(count) }))}
+            />
+            <p style={{ marginTop: '5px', color: '#64746b', fontSize: '0.72rem' }}>
+              A browser-based prototype will estimate the number of elephants. Confirm or edit the estimate below; it is not an official count.
+            </p>
           </div>
 
           <div className="two-col-grid" style={{ borderTop: '1px solid var(--border-light)', paddingTop: '14px', marginTop: '14px' }}>

@@ -152,9 +152,9 @@ export default function AuthPage({ onNavigateTab }) {
         }}>
           <strong style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
             <AlertCircle size={16} />
-            Supabase Auth Not Connected Yet
+          Sign-in is temporarily unavailable
           </strong>
-          Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to <code>frontend/.env</code>, add <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> (or <code>SUPABASE_SERVICE_ROLE_KEY</code>) to <code>backend/.env</code>, and run <code>backend/supabase_schema.sql</code> in Supabase SQL Editor to activate login and role verification.
+          Please try again later. If the problem continues, contact the website administrator.
         </div>
       )}
 
@@ -296,19 +296,12 @@ export default function AuthPage({ onNavigateTab }) {
                 Forest Official / Admin Account
               </span>
               <span style={{ fontSize: '0.68rem', background: '#f0f9ff', color: '#0369a1', padding: '2px 8px', borderRadius: '999px' }}>
-                Role-Protected
+                Authorized Access
               </span>
             </div>
             <p style={{ fontSize: '0.78rem', color: '#334139', lineHeight: '1.5', marginBottom: '8px' }}>
-              Only verified Forest Officials and Administrators can mark reports as <strong>Under Review</strong>, <strong>Verified</strong>, or <strong>Closed</strong> in the Admin Review queue.
+              Forest Officials and Administrators can review submitted reports after signing in with an authorized account. If you need official access, contact your department administrator.
             </p>
-            <div style={{ background: '#f8faf9', border: '1px solid #e2e8e4', borderRadius: '6px', padding: '9px 11px', fontSize: '0.73rem', color: '#475569' }}>
-              To prevent unauthorized self-promotion, new accounts start as Public Reporters. Promote an official account in Supabase by running:
-              <pre style={{ marginTop: '5px', fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#0f1f17', whiteSpace: 'pre-wrap' }}>
-                UPDATE public.profiles SET role = &apos;official&apos; WHERE email = &apos;official@domain.com&apos;;
-              </pre>
-              or by listing the email in <code>ADMIN_EMAILS</code> inside <code>backend/.env</code>.
-            </div>
           </div>
         </div>
       </div>
